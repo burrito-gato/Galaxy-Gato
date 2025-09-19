@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gato Galaxy</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: url('space.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .scene-container {
+            position: relative;
+            width: 500px; /* Adjusted to fit the orbit */
+            height: 500px; /* Adjusted to fit the orbit */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ORBIT CONTAINER: 500x500 makes the orbit radius 250px */
+        .orbit-container {
+            width: 500px; 
+            height: 500px; 
+            position: absolute;
+            animation: orbit 6s linear infinite; /* Increased time for a slower, wider orbit */
+        }
+
+        /* ORBITING IMAGE: Placed on the edge of the 500px container */
+        .orbiting-image {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            /* Places the center of the 100px image 250px from the center of the container */
+            top: 0; 
+            left: 0; 
+            animation: counter-orbit 6s linear infinite;
+        }
+
+        /* CENTER IMAGE: 100x100 pixels in the middle */
+        .center-image {
+            width: 100px;
+            height: 100px;
+            z-index: 1; 
+        }
+
+        @keyframes orbit {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes counter-orbit {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene-container">
+        <img src="gato.png" alt="Center cat image" class="center-image">
+        
+        <div class="orbit-container">
+            <img src="gato.png" alt="Orbiting cat image" class="orbiting-image">
+        </div>
+    </div>
+
+</body>
+</html>
